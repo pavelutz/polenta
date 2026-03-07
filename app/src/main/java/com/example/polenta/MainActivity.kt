@@ -28,6 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.example.polenta.ui.theme.PolentaTheme
+import com.example.polenta.ui.screens.home.HomeScreen
+import com.example.polenta.ui.screens.recipes.RecipesScreen
+import com.example.polenta.ui.screens.ingredients.IngredientsScreen
+import com.example.polenta.services.*
+import com.example.polenta.data.repositories.interfaces.*
+import com.example.polenta.data.repositories.implementations.*
+import com.example.polenta.services.PantryService
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,6 +50,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun PolentaApp() {
+
     var currentDestination by rememberSaveable { mutableStateOf(com.example.polenta.AppDestinations.HOME) }
 
     NavigationSuiteScaffold(
@@ -61,7 +69,32 @@ fun PolentaApp() {
                 )
             }
         }
-    )
+    ) {
+        val ingredientRepository = InMemoryIngredientRepository()
+        val pantryRepository = InMemoryPantryRepository()
+        val recipeRepository = InMemoryRecipeRepository()
+
+        val ingredientService = IngredientService(ingredientRepository)
+        val pantryService = PantryService(pantryRepository, ingredientService)
+        val recipeService = RecipeService(recipeRepository, pantryService)
+
+        pantryService.addToPantry(1,5.0)
+        pantryService.addToPantry(2,5.0)
+        pantryService.addToPantry(3,5.0)
+        pantryService.addToPantry(4,5.0)
+        pantryService.addToPantry(5,5.0)
+        pantryService.addToPantry(6,5.0)
+        pantryService.addToPantry(7,5.0)
+        pantryService.addToPantry(8,5.0)
+        pantryService.addToPantry(9,5.0)
+        pantryService.addToPantry(10,5.0)
+
+        when (currentDestination) {
+            AppDestinations.HOME -> HomeScreen(pantryService, ingredientService, recipeService)
+            AppDestinations.RECIPES -> RecipesScreen(recipeService, pantryService)
+            AppDestinations.INGREDIENTS -> IngredientsScreen(ingredientService)
+        }
+    }
 }
 
 enum class AppDestinations(
