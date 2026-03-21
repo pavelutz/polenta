@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Flour",
+    "unit": "CUP"
+  },
+  {
+    "id": 2,
+    "name": "Eggs",
+    "unit": "PIECE"
+  },
+  {
+    "id": 3,
+    "name": "Milk",
+    "unit": "CUP"
+  },
+  {
+    "id": 4,
+    "name": "Butter",
+    "unit": "TABLESPOON"
+  },
+  {
+    "id": 5,
+    "name": "Sugar",
+    "unit": "CUP"
+  },
+  {
+    "id": 6,
+    "name": "Salt",
+    "unit": "TEASPOON"
+  },
+  {
+    "id": 7,
+    "name": "Baking Powder",
+    "unit": "TEASPOON"
+  },
+  {
+    "id": 8,
+    "name": "Rice",
+    "unit": "CUP"
+  },
+  {
+    "id": 9,
+    "name": "Chicken Breast",
+    "unit": "PIECE"
+  },
+  {
+    "id": 10,
+    "name": "Olive Oil",
+    "unit": "TABLESPOON"
+  },
+  {
+    "id": 11,
+    "name": "Sunflower Oil",
+    "unit": "TABLESPOON"
+  },
+  {
+    "id": 12,
+    "name": "Urzici",
+    "unit": "GRAM"
+  }
+]
