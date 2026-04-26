@@ -59,7 +59,7 @@ fun PolentaApp() {
         InMemoryPantryRepository()
     }
     val recipeRepository = remember {
-        InMemoryRecipeRepository()
+        InMemoryRecipeRepository(context, ingredientRepository)
     }
 
     val ingredientService = remember {
